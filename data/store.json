@@ -1,0 +1,1211 @@
+{
+  "users": [
+    {
+      "id": "usr_demo_maya_01",
+      "name": "Maya Lin",
+      "email": "maya.lin@atelierkanso.example",
+      "phone": "+1 (415) 555-0194",
+      "preferredMonogram": "M.L.",
+      "preferredMaterial": "Forest Pine & Brushed Brass",
+      "orderAlerts": true,
+      "addresses": [
+        {
+          "id": "addr_demo_01",
+          "label": "Studio Loft",
+          "fullName": "Maya Lin",
+          "phone": "+1 (415) 555-0194",
+          "street": "418 Valencia St, Apt 4B",
+          "city": "San Francisco",
+          "state": "CA",
+          "postalCode": "94103",
+          "country": "United States",
+          "isDefault": true
+        },
+        {
+          "id": "addr_demo_02",
+          "label": "Design Office",
+          "fullName": "Maya Lin",
+          "phone": "+1 (415) 555-0194",
+          "street": "720 Market St, Suite 900",
+          "city": "San Francisco",
+          "state": "CA",
+          "postalCode": "94102",
+          "country": "United States",
+          "isDefault": false
+        }
+      ],
+      "savedPaymentMethods": [
+        {
+          "id": "pm_demo_01",
+          "type": "card",
+          "label": "Visa Platinum",
+          "detail": "•••• 4242 · Exp 09/28",
+          "isDefault": true
+        },
+        {
+          "id": "pm_demo_02",
+          "type": "wallet",
+          "label": "Apple Pay",
+          "detail": "Verified Express Digital Wallet",
+          "isDefault": false
+        },
+        {
+          "id": "pm_d0a99557",
+          "type": "upi",
+          "label": "Paytm UPI",
+          "detail": "mayalin@paytm",
+          "isDefault": false
+        }
+      ],
+      "savedBuilds": [
+        {
+          "id": "build_demo_01",
+          "productId": "walnut-magsafe-valet",
+          "finishId": "american-walnut",
+          "deviceOption": "MagSafe iPhone + Watch + AirBuds",
+          "engraving": "M.L.",
+          "giftWrap": true,
+          "savedAt": "2026-11-28T16:34:05.718Z"
+        }
+      ],
+      "passwordHash": "16ac871f07c571871f4c19115199ff68:c59211fd7dd81fc200c90dad9f558701668ec896ee31da0cbf13e2575c7478ccac1c8936a9cd277cdb4e6e52c0ea70fc05230edfa0ee5547898f40d043bc4dad",
+      "createdAt": "2026-10-17T16:34:05.718Z"
+    },
+    {
+      "id": "usr_2df6a9d23d19",
+      "name": "Shab",
+      "email": "ansariashab519@gmail.com",
+      "phone": "",
+      "preferredMonogram": "S",
+      "preferredMaterial": "Forest Pine & Brushed Brass",
+      "orderAlerts": true,
+      "addresses": [],
+      "savedPaymentMethods": [],
+      "savedBuilds": [],
+      "passwordHash": "c958cffd005126226ebd6723c7c0ac8e:82e3813bcc382f751b07d3b3148db0ebc24c269c5491f7cda6b599d8f64d49d01e866dcb741f13879340a972d857249e8fb26a3502a53be6577bdf127cbafaf8",
+      "createdAt": "2026-12-01T16:44:36.158Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord_47450652d1",
+      "orderNumber": "KNS-2026-9644",
+      "userId": "usr_demo_maya_01",
+      "customerName": "Maya Lin",
+      "customerEmail": "maya.lin@atelierkanso.example",
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "items": [
+        {
+          "productId": "kanso-studio-airbuds",
+          "productName": "Kanso Studio AirBuds Pro",
+          "categoryLabel": "AirBuds & Audio",
+          "imageUrl": "/src/assets/images/product_airbuds_walnut_1796142512371.jpg",
+          "finishName": "Walnut & Cognac Bridle",
+          "finishHex": "#6E472B",
+          "deviceOption": "Universal Bluetooth 5.4 (ANC)",
+          "engraving": "ML",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 2090,
+          "lineTotal": 2090
+        }
+      ],
+      "subtotal": 2090,
+      "shippingFee": 0,
+      "tax": 167.2,
+      "total": 2257.2,
+      "paymentMethod": "phonepe",
+      "paymentBrandLabel": "PhonePe App Direct → 9917855436@axl",
+      "paymentStatus": "paid",
+      "codAllowed": false,
+      "transactionId": "UTR-432918472910",
+      "stage": "payment_verified",
+      "artisanName": "Kenji Takahashi",
+      "carrierName": "Atelier Express Air",
+      "trackingCode": "KEA-94412550-US",
+      "estimatedDelivery": "2026-12-05T17:00:34.633Z",
+      "timeline": [
+        {
+          "stage": "payment_verified",
+          "title": "Online Payment Verified",
+          "detail": "Digital payment settled and workshop slot reserved. Cash on Delivery disabled.",
+          "timestamp": "2026-12-01T17:00:34.633Z",
+          "location": "Kanso Payment Gateway",
+          "completed": true
+        },
+        {
+          "stage": "artisan_crafting",
+          "title": "Artisan Crafting & Customizing",
+          "detail": "Custom finish, hand-stitching, and brass monogram stamp underway at bench.",
+          "timestamp": "",
+          "location": "Kyoto & Portland Craft Bench",
+          "completed": false
+        },
+        {
+          "stage": "quality_inspection",
+          "title": "Quality & Hardware Inspection",
+          "detail": "Acoustic, PD wattage, magnetic pull, and stitch tension tolerance verified.",
+          "timestamp": "",
+          "location": "Atelier QA Lab",
+          "completed": false
+        },
+        {
+          "stage": "shipped",
+          "title": "Shipped via Insured Express",
+          "detail": "Hand-packed in recycled linen wrap and handed to express air courier.",
+          "timestamp": "",
+          "location": "Regional Transit Hub",
+          "completed": false
+        },
+        {
+          "stage": "delivered",
+          "title": "Delivered & Signed",
+          "detail": "Package delivered to recipient shipping address with digital proof.",
+          "timestamp": "",
+          "location": "Destination Address",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-01T17:00:34.633Z",
+      "updatedAt": "2026-12-01T17:00:34.633Z"
+    },
+    {
+      "id": "ord_f477233201",
+      "orderNumber": "KNS-2026-9484",
+      "userId": "usr_demo_maya_01",
+      "customerName": "Maya Lin",
+      "customerEmail": "maya.lin@atelierkanso.example",
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "items": [
+        {
+          "productId": "kanso-studio-airbuds",
+          "productName": "Kanso Studio AirBuds Pro",
+          "categoryLabel": "AirBuds & Audio",
+          "imageUrl": "/src/assets/images/product_airbuds_walnut_1796142512371.jpg",
+          "finishName": "Walnut & Cognac Bridle",
+          "finishHex": "#6E472B",
+          "deviceOption": "Universal Bluetooth 5.4 (ANC)",
+          "engraving": "ML",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 2090,
+          "lineTotal": 2090
+        }
+      ],
+      "subtotal": 2090,
+      "shippingFee": 0,
+      "tax": 167.2,
+      "total": 2257.2,
+      "paymentMethod": "phonepe",
+      "paymentBrandLabel": "PhonePe App Direct → 9917855436@axl",
+      "paymentStatus": "paid",
+      "codAllowed": false,
+      "transactionId": "UTR-432918472910",
+      "stage": "artisan_crafting",
+      "artisanName": "Mateo Silva",
+      "carrierName": "Atelier Express Air",
+      "trackingCode": "KEA-28856776-US",
+      "estimatedDelivery": "2026-12-05T17:00:26.765Z",
+      "timeline": [
+        {
+          "stage": "payment_verified",
+          "title": "Online Payment Verified",
+          "detail": "Digital payment settled and workshop slot reserved. Cash on Delivery disabled.",
+          "timestamp": "2026-12-01T17:00:26.765Z",
+          "location": "Kanso Payment Gateway",
+          "completed": true
+        },
+        {
+          "stage": "artisan_crafting",
+          "title": "Artisan Crafting & Customizing",
+          "detail": "Custom finish, hand-stitching, and brass monogram stamp underway at bench.",
+          "timestamp": "2026-12-01T17:00:32.766Z",
+          "location": "Kyoto & Portland Craft Bench",
+          "completed": true
+        },
+        {
+          "stage": "quality_inspection",
+          "title": "Quality & Hardware Inspection",
+          "detail": "Acoustic, PD wattage, magnetic pull, and stitch tension tolerance verified.",
+          "timestamp": "",
+          "location": "Atelier QA Lab",
+          "completed": false
+        },
+        {
+          "stage": "shipped",
+          "title": "Shipped via Insured Express",
+          "detail": "Hand-packed in recycled linen wrap and handed to express air courier.",
+          "timestamp": "",
+          "location": "Regional Transit Hub",
+          "completed": false
+        },
+        {
+          "stage": "delivered",
+          "title": "Delivered & Signed",
+          "detail": "Package delivered to recipient shipping address with digital proof.",
+          "timestamp": "",
+          "location": "Destination Address",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-01T17:00:26.765Z",
+      "updatedAt": "2026-12-01T17:00:32.766Z"
+    },
+    {
+      "id": "ord_4a8e6c2f5e",
+      "orderNumber": "KNS-2026-7457",
+      "userId": "usr_demo_maya_01",
+      "customerName": "Maya Lin",
+      "customerEmail": "maya.lin@atelierkanso.example",
+      "shippingAddress": {
+        "id": "addr_4d1fc3c0",
+        "label": "Delivery Address",
+        "fullName": "Maya Lin",
+        "phone": "4155550194",
+        "street": "418 Valencia St",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": false
+      },
+      "items": [
+        {
+          "productId": "saddle-armor-case",
+          "productName": "Saddle-Stitched Armor Case",
+          "categoryLabel": "Protective Cases",
+          "imageUrl": "/src/assets/images/product_leather_case_1796142512631.jpg",
+          "finishName": "Forest Pine & Brushed Brass",
+          "finishHex": "#1E4D3B",
+          "deviceOption": "iPhone 16 Pro / Pro Max",
+          "engraving": "M.L.",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 0.86,
+          "lineTotal": 0.86
+        }
+      ],
+      "subtotal": 0.86,
+      "shippingFee": 0,
+      "tax": 0.07,
+      "total": 0.93,
+      "paymentMethod": "phonepe",
+      "paymentBrandLabel": "PhonePe UPI · mayalin@ybl",
+      "paymentStatus": "paid",
+      "codAllowed": false,
+      "transactionId": "TXN-AD3AC2A61E",
+      "stage": "payment_verified",
+      "artisanName": "Sora Watanabe",
+      "carrierName": "Atelier Express Air",
+      "trackingCode": "KEA-90989298-US",
+      "estimatedDelivery": "2026-12-05T16:45:46.254Z",
+      "timeline": [
+        {
+          "stage": "payment_verified",
+          "title": "Online Payment Verified",
+          "detail": "Digital payment settled and workshop slot reserved. Cash on Delivery disabled.",
+          "timestamp": "2026-12-01T16:45:46.254Z",
+          "location": "Kanso Payment Gateway",
+          "completed": true
+        },
+        {
+          "stage": "artisan_crafting",
+          "title": "Artisan Crafting & Customizing",
+          "detail": "Custom finish, hand-stitching, and brass monogram stamp underway at bench.",
+          "timestamp": "",
+          "location": "Kyoto & Portland Craft Bench",
+          "completed": false
+        },
+        {
+          "stage": "quality_inspection",
+          "title": "Quality & Hardware Inspection",
+          "detail": "Acoustic, PD wattage, magnetic pull, and stitch tension tolerance verified.",
+          "timestamp": "",
+          "location": "Atelier QA Lab",
+          "completed": false
+        },
+        {
+          "stage": "shipped",
+          "title": "Shipped via Insured Express",
+          "detail": "Hand-packed in recycled linen wrap and handed to express air courier.",
+          "timestamp": "",
+          "location": "Regional Transit Hub",
+          "completed": false
+        },
+        {
+          "stage": "delivered",
+          "title": "Delivered & Signed",
+          "detail": "Package delivered to recipient shipping address with digital proof.",
+          "timestamp": "",
+          "location": "Destination Address",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-01T16:45:46.254Z",
+      "updatedAt": "2026-12-01T16:45:46.254Z"
+    },
+    {
+      "id": "ord_d5b3840d57",
+      "orderNumber": "KNS-2026-9823",
+      "userId": "usr_demo_maya_01",
+      "customerName": "Maya Lin",
+      "customerEmail": "maya.lin@atelierkanso.example",
+      "shippingAddress": {
+        "id": "addr_bd5eb067",
+        "label": "Delivery Address",
+        "fullName": "Maya Lin",
+        "phone": "4155550194",
+        "street": "418 Valencia St",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": false
+      },
+      "items": [
+        {
+          "productId": "saddle-armor-case",
+          "productName": "Saddle-Stitched Armor Case",
+          "categoryLabel": "Protective Cases",
+          "imageUrl": "/src/assets/images/product_leather_case_1796142512631.jpg",
+          "finishName": "Forest Pine & Brushed Brass",
+          "finishHex": "#1E4D3B",
+          "deviceOption": "iPhone 16 Pro / Pro Max",
+          "engraving": "M.L.",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 0.86,
+          "lineTotal": 0.86
+        }
+      ],
+      "subtotal": 0.86,
+      "shippingFee": 12,
+      "tax": 0.07,
+      "total": 12.93,
+      "paymentMethod": "paytm",
+      "paymentBrandLabel": "Paytm UPI · mayalin@paytm",
+      "paymentStatus": "paid",
+      "codAllowed": false,
+      "transactionId": "TXN-FBE5E4A08D",
+      "stage": "artisan_crafting",
+      "artisanName": "Kenji Takahashi",
+      "carrierName": "Atelier Express Air",
+      "trackingCode": "KEA-90087297-US",
+      "estimatedDelivery": "2026-12-05T16:45:07.427Z",
+      "timeline": [
+        {
+          "stage": "payment_verified",
+          "title": "Online Payment Verified",
+          "detail": "Digital payment settled and workshop slot reserved. Cash on Delivery disabled.",
+          "timestamp": "2026-12-01T16:45:07.427Z",
+          "location": "Kanso Payment Gateway",
+          "completed": true
+        },
+        {
+          "stage": "artisan_crafting",
+          "title": "Artisan Crafting & Customizing",
+          "detail": "Custom finish, hand-stitching, and brass monogram stamp underway at bench.",
+          "timestamp": "2026-12-01T16:45:13.429Z",
+          "location": "Kyoto & Portland Craft Bench",
+          "completed": true
+        },
+        {
+          "stage": "quality_inspection",
+          "title": "Quality & Hardware Inspection",
+          "detail": "Acoustic, PD wattage, magnetic pull, and stitch tension tolerance verified.",
+          "timestamp": "",
+          "location": "Atelier QA Lab",
+          "completed": false
+        },
+        {
+          "stage": "shipped",
+          "title": "Shipped via Insured Express",
+          "detail": "Hand-packed in recycled linen wrap and handed to express air courier.",
+          "timestamp": "",
+          "location": "Regional Transit Hub",
+          "completed": false
+        },
+        {
+          "stage": "delivered",
+          "title": "Delivered & Signed",
+          "detail": "Package delivered to recipient shipping address with digital proof.",
+          "timestamp": "",
+          "location": "Destination Address",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-01T16:45:07.427Z",
+      "updatedAt": "2026-12-01T16:45:13.429Z"
+    },
+    {
+      "id": "ord_4812",
+      "orderNumber": "KNS-2026-4812",
+      "userId": "usr_demo_maya_01",
+      "customerName": "Maya Lin",
+      "customerEmail": "maya.lin@atelierkanso.example",
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "items": [
+        {
+          "productId": "kanso-studio-airbuds",
+          "productName": "Kanso Studio AirBuds Pro",
+          "categoryLabel": "AirBuds & Audio",
+          "imageUrl": "/src/assets/images/product_airbuds_walnut_1796142512371.jpg",
+          "finishName": "Walnut & Cognac Bridle",
+          "finishHex": "#6E472B",
+          "deviceOption": "Universal Bluetooth 5.4 (ANC)",
+          "engraving": "M.L.",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 2090,
+          "lineTotal": 2090
+        },
+        {
+          "productId": "saddle-armor-case",
+          "productName": "Saddle-Stitched Armor Case",
+          "categoryLabel": "Protective Cases",
+          "imageUrl": "/src/assets/images/product_leather_case_1796142512631.jpg",
+          "finishName": "Forest Pine & Brushed Brass",
+          "finishHex": "#1E4D3B",
+          "deviceOption": "iPhone 16 Pro / Pro Max",
+          "engraving": "M.L.",
+          "giftWrap": true,
+          "quantity": 1,
+          "unitPrice": 869,
+          "lineTotal": 869
+        }
+      ],
+      "subtotal": 2959,
+      "shippingFee": 0,
+      "tax": 236.72,
+      "total": 3195.72,
+      "paymentMethod": "phonepe",
+      "paymentBrandLabel": "PhonePe Direct → 9917855436@axl",
+      "paymentStatus": "paid",
+      "codAllowed": false,
+      "transactionId": "UTR432198765412",
+      "stage": "artisan_crafting",
+      "artisanName": "Kenji Takahashi",
+      "carrierName": "Atelier Express Air",
+      "trackingCode": "KEA-88412093-IN",
+      "estimatedDelivery": "2026-12-04T17:00:19.934Z",
+      "timeline": [
+        {
+          "stage": "payment_verified",
+          "title": "Online Payment Verified",
+          "detail": "Digital payment settled and workshop slot reserved. Cash on Delivery disabled.",
+          "timestamp": "2026-12-01T02:34:05.718Z",
+          "location": "Kanso Payment Gateway",
+          "completed": true
+        },
+        {
+          "stage": "artisan_crafting",
+          "title": "Artisan Crafting & Customizing",
+          "detail": "Custom finish, hand-stitching, and brass monogram stamp underway at bench.",
+          "timestamp": "2026-12-01T08:34:05.718Z",
+          "location": "Kyoto & Portland Craft Bench",
+          "completed": true
+        },
+        {
+          "stage": "quality_inspection",
+          "title": "Quality & Hardware Inspection",
+          "detail": "Acoustic, PD wattage, magnetic pull, and stitch tension tolerance verified.",
+          "timestamp": "",
+          "location": "Atelier QA Lab",
+          "completed": false
+        },
+        {
+          "stage": "shipped",
+          "title": "Shipped via Insured Express",
+          "detail": "Hand-packed in recycled linen wrap and handed to express air courier.",
+          "timestamp": "",
+          "location": "Regional Transit Hub",
+          "completed": false
+        },
+        {
+          "stage": "delivered",
+          "title": "Delivered & Signed",
+          "detail": "Package delivered to recipient shipping address with digital proof.",
+          "timestamp": "",
+          "location": "Destination Address",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-01T03:00:19.934Z",
+      "updatedAt": "2026-12-01T16:25:19.934Z"
+    },
+    {
+      "id": "ord_4705",
+      "orderNumber": "KNS-2026-4705",
+      "userId": "usr_demo_maya_01",
+      "customerName": "Maya Lin",
+      "customerEmail": "maya.lin@atelierkanso.example",
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "items": [
+        {
+          "productId": "gan-65w-linen-charger",
+          "productName": "65W GaN Brass & Linen Charger",
+          "categoryLabel": "Chargers & Docks",
+          "imageUrl": "/src/assets/images/product_gan_charger_1796142513021.jpg",
+          "finishName": "Bone Ceramic & Brushed Brass",
+          "finishHex": "#D9D2C5",
+          "deviceOption": "India BIS Plug (Type C/D) + USB-C",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 825,
+          "lineTotal": 825
+        }
+      ],
+      "subtotal": 825,
+      "shippingFee": 0,
+      "tax": 66,
+      "total": 891,
+      "paymentMethod": "google_pay",
+      "paymentBrandLabel": "Google Pay Direct → 9917855436@axl",
+      "paymentStatus": "paid",
+      "codAllowed": false,
+      "transactionId": "UTR431088441209",
+      "stage": "delivered",
+      "artisanName": "Sora Watanabe",
+      "carrierName": "Atelier Express Air",
+      "trackingCode": "KEA-77201944-IN",
+      "estimatedDelivery": "2026-11-24T17:00:20.000Z",
+      "timeline": [
+        {
+          "stage": "payment_verified",
+          "title": "Online Payment Verified",
+          "detail": "Digital payment settled and workshop slot reserved. Cash on Delivery disabled.",
+          "timestamp": "2026-11-19T16:34:05.718Z",
+          "location": "Kanso Payment Gateway",
+          "completed": true
+        },
+        {
+          "stage": "artisan_crafting",
+          "title": "Artisan Crafting & Customizing",
+          "detail": "Custom finish, hand-stitching, and brass monogram stamp underway at bench.",
+          "timestamp": "2026-11-19T22:34:05.718Z",
+          "location": "Kyoto & Portland Craft Bench",
+          "completed": true
+        },
+        {
+          "stage": "quality_inspection",
+          "title": "Quality & Hardware Inspection",
+          "detail": "Acoustic, PD wattage, magnetic pull, and stitch tension tolerance verified.",
+          "timestamp": "2026-11-20T04:34:05.718Z",
+          "location": "Atelier QA Lab",
+          "completed": true
+        },
+        {
+          "stage": "shipped",
+          "title": "Shipped via Insured Express",
+          "detail": "Hand-packed in recycled linen wrap and handed to express air courier.",
+          "timestamp": "2026-11-20T10:34:05.718Z",
+          "location": "Regional Transit Hub",
+          "completed": true
+        },
+        {
+          "stage": "delivered",
+          "title": "Delivered & Signed",
+          "detail": "Package delivered to recipient shipping address with digital proof.",
+          "timestamp": "2026-11-20T16:34:05.718Z",
+          "location": "Destination Address",
+          "completed": true
+        }
+      ],
+      "createdAt": "2026-11-19T17:00:20.000Z",
+      "updatedAt": "2026-11-24T17:00:20.000Z"
+    }
+  ],
+  "pendingIntents": [
+    {
+      "id": "pi_c42499e413724e661dcc",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 235,
+      "subtotal": 2.18,
+      "shippingFee": 0,
+      "tax": 0.17,
+      "items": [
+        {
+          "productId": "kanso-studio-airbuds",
+          "productName": "Kanso Studio AirBuds Pro",
+          "categoryLabel": "AirBuds & Audio",
+          "imageUrl": "/src/assets/images/product_airbuds_walnut_1796142512371.jpg",
+          "finishName": "Walnut & Cognac Bridle",
+          "finishHex": "#6E472B",
+          "deviceOption": "Universal Bluetooth 5.4 (ANC)",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 2.18,
+          "lineTotal": 2.18
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_0b0090a1",
+        "label": "Delivery Address",
+        "fullName": "Maya Lin",
+        "phone": "4155550194",
+        "street": "418 Valencia St",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": false
+      },
+      "paymentMethod": "card",
+      "status": "pending",
+      "createdAt": "2026-12-01T16:42:58.792Z"
+    },
+    {
+      "id": "pi_778dadebe1398f1f6b68",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 1293,
+      "subtotal": 0.86,
+      "shippingFee": 12,
+      "tax": 0.07,
+      "items": [
+        {
+          "productId": "saddle-armor-case",
+          "productName": "Saddle-Stitched Armor Case",
+          "categoryLabel": "Protective Cases",
+          "imageUrl": "/src/assets/images/product_leather_case_1796142512631.jpg",
+          "finishName": "Forest Pine & Brushed Brass",
+          "finishHex": "#1E4D3B",
+          "deviceOption": "iPhone 16 Pro / Pro Max",
+          "engraving": "M.L.",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 0.86,
+          "lineTotal": 0.86
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_bd5eb067",
+        "label": "Delivery Address",
+        "fullName": "Maya Lin",
+        "phone": "4155550194",
+        "street": "418 Valencia St",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": false
+      },
+      "paymentMethod": "paytm",
+      "status": "consumed",
+      "createdAt": "2026-12-01T16:45:07.345Z"
+    },
+    {
+      "id": "pi_ea4ef601fad8bb3899d2",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 93,
+      "subtotal": 0.86,
+      "shippingFee": 0,
+      "tax": 0.07,
+      "items": [
+        {
+          "productId": "saddle-armor-case",
+          "productName": "Saddle-Stitched Armor Case",
+          "categoryLabel": "Protective Cases",
+          "imageUrl": "/src/assets/images/product_leather_case_1796142512631.jpg",
+          "finishName": "Forest Pine & Brushed Brass",
+          "finishHex": "#1E4D3B",
+          "deviceOption": "iPhone 16 Pro / Pro Max",
+          "engraving": "M.L.",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 0.86,
+          "lineTotal": 0.86
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_4d1fc3c0",
+        "label": "Delivery Address",
+        "fullName": "Maya Lin",
+        "phone": "4155550194",
+        "street": "418 Valencia St",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": false
+      },
+      "paymentMethod": "phonepe",
+      "status": "consumed",
+      "createdAt": "2026-12-01T16:45:46.173Z"
+    },
+    {
+      "id": "pi_79b6a901ddfe2c41936b",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 93,
+      "subtotal": 0.86,
+      "shippingFee": 0,
+      "tax": 0.07,
+      "items": [
+        {
+          "productId": "saddle-armor-case",
+          "productName": "Saddle-Stitched Armor Case",
+          "categoryLabel": "Protective Cases",
+          "imageUrl": "/src/assets/images/product_leather_case_1796142512631.jpg",
+          "finishName": "Forest Pine & Brushed Brass",
+          "finishHex": "#1E4D3B",
+          "deviceOption": "iPhone 16 Pro / Pro Max",
+          "engraving": "M.L.",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 0.86,
+          "lineTotal": 0.86
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_81d20d7c",
+        "label": "Delivery Address",
+        "fullName": "Maya Lin",
+        "phone": "4155550194",
+        "street": "418 Valencia St",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": false
+      },
+      "paymentMethod": "paytm",
+      "status": "pending",
+      "createdAt": "2026-12-01T16:49:02.439Z"
+    },
+    {
+      "id": "pi_49ccd93b108cc72ae215",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 2590,
+      "subtotal": 23.98,
+      "shippingFee": 0,
+      "tax": 1.92,
+      "items": [
+        {
+          "productId": "kanso-studio-airbuds",
+          "productName": "Kanso Studio AirBuds Pro",
+          "categoryLabel": "AirBuds & Audio",
+          "imageUrl": "/src/assets/images/product_airbuds_walnut_1796142512371.jpg",
+          "finishName": "Walnut & Cognac Bridle",
+          "finishHex": "#6E472B",
+          "deviceOption": "Universal Bluetooth 5.4 (ANC)",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 23.98,
+          "lineTotal": 23.98
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_a26b8185",
+        "label": "Delivery Address",
+        "fullName": "Maya Lin",
+        "phone": "4155550194",
+        "street": "418 Valencia St",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": false
+      },
+      "paymentMethod": "phonepe",
+      "status": "pending",
+      "createdAt": "2026-12-01T16:52:35.210Z"
+    },
+    {
+      "id": "pi_2de5265e6ac0b07f6b35",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 225720,
+      "subtotal": 2090,
+      "shippingFee": 0,
+      "tax": 167.2,
+      "items": [
+        {
+          "productId": "kanso-studio-airbuds",
+          "productName": "Kanso Studio AirBuds Pro",
+          "categoryLabel": "AirBuds & Audio",
+          "imageUrl": "/src/assets/images/product_airbuds_walnut_1796142512371.jpg",
+          "finishName": "Walnut & Cognac Bridle",
+          "finishHex": "#6E472B",
+          "deviceOption": "Universal Bluetooth 5.4 (ANC)",
+          "engraving": "ML",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 2090,
+          "lineTotal": 2090
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "google_pay",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:00:26.753Z"
+    },
+    {
+      "id": "pi_442503b6cbe859dfe572",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 225720,
+      "subtotal": 2090,
+      "shippingFee": 0,
+      "tax": 167.2,
+      "items": [
+        {
+          "productId": "kanso-studio-airbuds",
+          "productName": "Kanso Studio AirBuds Pro",
+          "categoryLabel": "AirBuds & Audio",
+          "imageUrl": "/src/assets/images/product_airbuds_walnut_1796142512371.jpg",
+          "finishName": "Walnut & Cognac Bridle",
+          "finishHex": "#6E472B",
+          "deviceOption": "Universal Bluetooth 5.4 (ANC)",
+          "engraving": "ML",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 2090,
+          "lineTotal": 2090
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "phonepe",
+      "status": "consumed",
+      "createdAt": "2026-12-01T17:00:26.760Z"
+    },
+    {
+      "id": "pi_92b5a473a4b8cedbbb19",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 225720,
+      "subtotal": 2090,
+      "shippingFee": 0,
+      "tax": 167.2,
+      "items": [
+        {
+          "productId": "kanso-studio-airbuds",
+          "productName": "Kanso Studio AirBuds Pro",
+          "categoryLabel": "AirBuds & Audio",
+          "imageUrl": "/src/assets/images/product_airbuds_walnut_1796142512371.jpg",
+          "finishName": "Walnut & Cognac Bridle",
+          "finishHex": "#6E472B",
+          "deviceOption": "Universal Bluetooth 5.4 (ANC)",
+          "engraving": "ML",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 2090,
+          "lineTotal": 2090
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "google_pay",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:00:34.620Z"
+    },
+    {
+      "id": "pi_69d32f26f694994264ac",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 225720,
+      "subtotal": 2090,
+      "shippingFee": 0,
+      "tax": 167.2,
+      "items": [
+        {
+          "productId": "kanso-studio-airbuds",
+          "productName": "Kanso Studio AirBuds Pro",
+          "categoryLabel": "AirBuds & Audio",
+          "imageUrl": "/src/assets/images/product_airbuds_walnut_1796142512371.jpg",
+          "finishName": "Walnut & Cognac Bridle",
+          "finishHex": "#6E472B",
+          "deviceOption": "Universal Bluetooth 5.4 (ANC)",
+          "engraving": "ML",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 2090,
+          "lineTotal": 2090
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "phonepe",
+      "status": "consumed",
+      "createdAt": "2026-12-01T17:00:34.628Z"
+    },
+    {
+      "id": "pi_bc1a225e66691ce43722",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 35640,
+      "subtotal": 330,
+      "shippingFee": 0,
+      "tax": 26.4,
+      "items": [
+        {
+          "productId": "lumina-laptop-led-bar",
+          "productName": "Lumina Walnut Laptop LED Bar",
+          "categoryLabel": "Mobile & Laptop LED",
+          "imageUrl": "/src/assets/images/product_laptop_led_bar_1796144526939.jpg",
+          "finishName": "American Walnut & Brushed Brass",
+          "finishHex": "#593B28",
+          "deviceOption": "13\"–16\" Laptop Display Clasp",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 330,
+          "lineTotal": 330
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "phonepe",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:04:30.663Z"
+    },
+    {
+      "id": "pi_95734e4dfa95e6ff82e0",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 130680,
+      "subtotal": 1210,
+      "shippingFee": 0,
+      "tax": 96.8,
+      "items": [
+        {
+          "productId": "lumina-laptop-led-bar",
+          "productName": "Lumina Walnut Laptop LED Bar",
+          "categoryLabel": "Mobile & Laptop LED",
+          "imageUrl": "/src/assets/images/product_laptop_led_bar_1796144526939.jpg",
+          "finishName": "American Walnut & Brushed Brass",
+          "finishHex": "#593B28",
+          "deviceOption": "13\"–16\" Laptop Display Clasp",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 1210,
+          "lineTotal": 1210
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "google_pay",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:04:30.671Z"
+    },
+    {
+      "id": "pi_b78d2b59ed6829cf011e",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 100,
+      "subtotal": 1,
+      "shippingFee": 0,
+      "tax": 0,
+      "items": [
+        {
+          "productId": "bamboo-charcoal-facewash",
+          "productName": "Bamboo Charcoal Botanical Facewash",
+          "categoryLabel": "Facewash & Care",
+          "imageUrl": "/src/assets/images/product_charcoal_facewash_1796144859981.jpg",
+          "finishName": "Activated Charcoal & Vetiver",
+          "finishHex": "#2C2C2A",
+          "deviceOption": "100ml Amber Glass Pump",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 1,
+          "lineTotal": 1
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "google_pay",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:10:13.397Z"
+    },
+    {
+      "id": "pi_0793256ac3cc16dce6d3",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 210600,
+      "subtotal": 1950,
+      "shippingFee": 0,
+      "tax": 156,
+      "items": [
+        {
+          "productId": "kanso-walnut-5g-mobile",
+          "productName": "Kanso Walnut Titanium 5G Mobile",
+          "categoryLabel": "Mobiles & Laptops",
+          "imageUrl": "/src/assets/images/product_walnut_mobile_phone_1796144929403.jpg",
+          "finishName": "American Walnut & Slate Titanium",
+          "finishHex": "#593B28",
+          "deviceOption": "256GB / 12GB RAM (Unlocked 5G)",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 1950,
+          "lineTotal": 1950
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "phonepe",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:10:13.405Z"
+    },
+    {
+      "id": "pi_ecd610670e5a3089ed24",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 388800,
+      "subtotal": 3600,
+      "shippingFee": 0,
+      "tax": 288,
+      "items": [
+        {
+          "productId": "kanso-studio-laptop-14",
+          "productName": "Kanso Studio 14\" Brass & Slate Laptop",
+          "categoryLabel": "Mobiles & Laptops",
+          "imageUrl": "/src/assets/images/product_studio_laptop_14_1796144928341.jpg",
+          "finishName": "Anodized Slate & Brushed Brass",
+          "finishHex": "#474B50",
+          "deviceOption": "16GB RAM / 512GB NVMe SSD",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 3600,
+          "lineTotal": 3600
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "paytm",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:10:13.410Z"
+    }
+  ]
+}

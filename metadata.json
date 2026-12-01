@@ -1,0 +1,6 @@
+{
+  "name": "Kanso Atelier — Handmade Tech & Custom Goods",
+  "description": "Custom handmade AirBuds, braided GaN chargers, walnut wireless docks, and full-grain leather protective cases with secure online-only payments, real-time order tracking, and customer profile dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
