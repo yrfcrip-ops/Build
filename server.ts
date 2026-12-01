@@ -38,6 +38,7 @@ interface PendingIntent {
   shippingAddress: ShippingAddress;
   paymentMethod: OnlinePaymentMethod;
   stripeSessionId?: string;
+  orderId?: string;
   status: 'pending' | 'consumed';
   createdAt: string;
 }
@@ -1153,6 +1154,81 @@ async function startServer() {
     });
   });
 
+  app.get('/api/payments/intent/:intentId/status', requireAuth, (req: AuthenticatedRequest, res) => {
+    const user = req.authUser!;
+    const intentId = cleanString(req.params.intentId, 64);
+    const intent = store.pendingIntents.find((p) => p.id === intentId && p.userId === user.id);
+    if (!intent) {
+      res.status(404).json({ error: 'Payment intent not found.' });
+      return;
+    }
+    const existingOrder = store.orders.find(
+      (o) => o.userId === user.id && o.id === intent.orderId
+    );
+    res.json({
+      intentId: intent.id,
+      status: intent.status,
+      order: existingOrder || null,
+    });
+  });
+
+  app.post('/api/payments/upi-webhook', (req, res) => {
+    const webhookSecret = process.env.UPI_WEBHOOK_SECRET?.trim();
+    if (!webhookSecret) {
+      res.status(503).json({ error: 'UPI webhook secret is not configured.' });
+      return;
+    }
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    const tokenBuf = Buffer.from(token);
+    const secretBuf = Buffer.from(webhookSecret);
+    if (
+      tokenBuf.length !== secretBuf.length ||
+      !crypto.timingSafeEqual(tokenBuf, secretBuf)
+    ) {
+      res.status(401).json({ error: 'Invalid webhook authorization.' });
+      return;
+    }
+
+    const intentId = cleanString(req.body?.intentId, 64);
+    const utr = cleanString(req.body?.utr, 32).replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+    const status = cleanString(req.body?.status, 24).toUpperCase();
+
+    if (!intentId || !utr || utr.length < 10) {
+      res.status(400).json({ error: 'intentId and a valid UTR reference are required.' });
+      return;
+    }
+    if (status !== 'SUCCESS' && status !== 'PAID') {
+      res.status(200).json({ ignored: true });
+      return;
+    }
+
+    const intent = store.pendingIntents.find((p) => p.id === intentId && p.status === 'pending');
+    if (!intent) {
+      res.status(404).json({ error: 'Pending payment intent not found.' });
+      return;
+    }
+    const user = store.users.find((u) => u.id === intent.userId);
+    if (!user) {
+      res.status(404).json({ error: 'Customer not found.' });
+      return;
+    }
+
+    const txnId = `UTR-${utr}`;
+    if (store.orders.some((o) => o.transactionId === txnId)) {
+      res.status(409).json({ error: 'Duplicate UTR transaction already recorded.' });
+      return;
+    }
+
+    const order = finalizePaidOrder(
+      user,
+      intent,
+      `UPI Auto-Verified → ${MERCHANT_UPI_ID}`,
+      txnId
+    );
+    res.status(201).json({ ok: true, orderId: order.id, orderNumber: order.orderNumber });
+  });
+
   app.post('/api/payments/confirm-intent', requireAuth, (req: AuthenticatedRequest, res) => {
     const user = req.authUser!;
     const intentId = cleanString(req.body?.intentId, 64);
@@ -1237,12 +1313,22 @@ async function startServer() {
               ? 'Google Pay'
               : 'UPI';
 
-      if (utr && utr.length < 8) {
-        res.status(400).json({ error: 'Enter a valid UPI UTR / Reference ID (at least 8 characters).' });
+      if (utr && utr.length < 10) {
+        res.status(400).json({
+          error: 'Enter a valid 12-digit UPI UTR / Reference ID (at least 10 characters).',
+        });
         return;
       }
       if (utr) {
-        customTxnId = `UTR-${utr.toUpperCase()}`;
+        const candidateTxnId = `UTR-${utr.toUpperCase()}`;
+        const duplicate = store.orders.some((o) => o.transactionId === candidateTxnId);
+        if (duplicate) {
+          res.status(409).json({
+            error: 'This UTR number has already been used to confirm an order.',
+          });
+          return;
+        }
+        customTxnId = candidateTxnId;
       }
 
       if (upiId) {
@@ -1279,7 +1365,7 @@ async function startServer() {
         paymentBrandLabel = `${appLabel} App Direct → ${MERCHANT_UPI_ID}`;
       } else {
         res.status(400).json({
-          error: 'Enter a UPI ID, 10-digit mobile number, or confirm payment via UPI app/QR.',
+          error: 'Enter a UPI ID, 12-digit UTR number, or confirm payment via UPI app/QR.',
         });
         return;
       }
@@ -1368,12 +1454,13 @@ async function startServer() {
       stage: 'payment_verified',
       artisanName,
       carrierName: 'Atelier Express Air',
-      trackingCode: `KEA-${Math.floor(10000000 + Math.random() * 89999999)}-US`,
+      trackingCode: `KEA-${Math.floor(10000000 + Math.random() * 89999999)}-IN`,
       estimatedDelivery: new Date(now + 86400000 * 4).toISOString(),
       timeline: createInitialTimeline('payment_verified', now),
       createdAt: new Date(now).toISOString(),
       updatedAt: new Date(now).toISOString(),
     };
+    intent.orderId = order.id;
 
     // Save address if user has none yet
     if (user.addresses.length === 0) {

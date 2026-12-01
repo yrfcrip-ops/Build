@@ -24,7 +24,7 @@ import { api, setMemoryToken, type PaymentConfigResponse } from './lib/api';
 
 type AppView = 'store' | 'track' | 'dashboard';
 type CategoryFilter = 'all' | ProductCategory;
-type FlashFilter = 'all' | 'one_rupee' | 'ninety_seven';
+type FlashFilter = 'all' | 'ninety_nine' | 'one_rupee' | 'ninety_seven';
 
 const HERO_IMAGE = '/src/assets/images/hero_atelier_collection_1796142513504.jpg';
 
@@ -174,11 +174,16 @@ export default function App() {
 
   const topFeaturedProducts = useMemo(() => {
     const featured = products.filter((p) => p.isTopFeatured);
+    if (flashFilter === 'ninety_nine') {
+      return featured.filter((p) => p.flashOfferRate === 0.99);
+    }
     if (flashFilter === 'one_rupee') {
       return featured.filter((p) => typeof p.fixedFlashPrice === 'number');
     }
     if (flashFilter === 'ninety_seven') {
-      return featured.filter((p) => typeof p.flashOfferRate === 'number');
+      return featured.filter(
+        (p) => typeof p.flashOfferRate === 'number' && p.flashOfferRate < 0.99
+      );
     }
     return featured;
   }, [products, flashFilter]);
@@ -282,7 +287,7 @@ export default function App() {
         <div className="bg-[#1E4D3B] text-[#FAF9F6] h-9 px-4 flex items-center justify-center relative text-xs font-medium">
           <p className="truncate pr-8 font-mono tabular-nums">
             {flashActive
-              ? `10-Min Flash: ₹1 Facewash & Care + 97% Off Mobiles, Laptops & LED · Ends in ${formatCountdown(secondsLeft)} · Online UPI Only`
+              ? `10-Min Flash: 99% Off Laptop & Mobile + ₹1 Facewash + 97% Off LED · Ends in ${formatCountdown(secondsLeft)} · Online UPI Only`
               : '89% Off Workshop Event — Facewash, Mobiles, Laptops, LED, AirBuds & Cases · Online Payment Only'}
           </p>
           <button
@@ -407,18 +412,18 @@ export default function App() {
             {products.some((p) => p.isTopFeatured) && (
               <section
                 id="flash-top-showcase"
-                aria-label="Top 10-Minute ₹1 Deals and 97% Off Mobile and Laptop Showcase"
+                aria-label="Top 10-Minute 99% Off Laptop and Mobile, ₹1 Deals, and 97% Off LED Showcase"
                 className="max-w-[1320px] mx-auto px-6 pt-8 pb-4 space-y-5"
               >
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E5E1D8] pb-4">
                   <div>
                     <p className="text-xs uppercase tracking-wider text-[#1E4D3B] font-semibold">
                       {flashActive
-                        ? 'Limited 10-Minute Release · ₹1 Deals & 97% Off'
+                        ? 'Limited 10-Minute Release · 99% Off Laptop & Mobile · ₹1 Deals'
                         : 'Featured Release · Standard 89% Off Active'}
                     </p>
                     <h2 className="text-xl sm:text-2xl font-semibold text-[#141413] mt-0.5">
-                      ₹1 Facewash & Care + 97% Off Mobiles, Laptops & LED
+                      99% Off Laptop & Mobile + ₹1 Facewash + 97% Off LED
                     </h2>
                   </div>
 
@@ -426,8 +431,9 @@ export default function App() {
                     <div className="flex items-center gap-1 p-1 bg-[#F3F1EC] border border-[#E5E1D8] rounded-lg overflow-x-auto">
                       {[
                         { id: 'all' as const, label: 'All Flash Deals' },
+                        { id: 'ninety_nine' as const, label: '99% Off Laptop & Mobile' },
                         { id: 'one_rupee' as const, label: '₹1 Only Deals' },
-                        { id: 'ninety_seven' as const, label: 'Mobiles, Laptops & LED (97% Off)' },
+                        { id: 'ninety_seven' as const, label: '97% Off LED & Carry' },
                       ].map((tab) => {
                         const active = flashFilter === tab.id;
                         return (

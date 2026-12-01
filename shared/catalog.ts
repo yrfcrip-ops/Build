@@ -2,9 +2,66 @@ import type { Product } from './types.ts';
 
 export const OFFER_DISCOUNT_RATE = 0.89;
 export const FLASH_OFFER_DISCOUNT_RATE = 0.97;
+export const DEVICE_FLASH_OFFER_DISCOUNT_RATE = 0.99;
 export const FLASH_DURATION_SECONDS = 10 * 60;
 
 export const AUTHORITATIVE_CATALOG: Product[] = [
+  {
+    id: 'kanso-studio-laptop-14',
+    slug: 'kanso-studio-laptop-14',
+    name: 'Kanso Studio 14" Brass & Slate Laptop',
+    category: 'devices',
+    categoryLabel: 'Mobiles & Laptops',
+    tagline: 'CNC-milled slate aluminum & brushed brass hinge ultrabook with 14" 2.8K OLED.',
+    description:
+      'Precision-milled anodized slate chassis accented with a solid brushed brass hinge bar. Powered by a 12-core AI-ready processor, 16GB unified memory, backlit tactile keyboard, and 16-hour battery life.',
+    basePrice: 120000,
+    engravingFee: 1500,
+    giftWrapFee: 800,
+    leadTimeDays: 3,
+    availability: 'In Stock',
+    imageUrl: '/src/assets/images/product_studio_laptop_14_1796144928341.jpg',
+    flashOfferRate: DEVICE_FLASH_OFFER_DISCOUNT_RATE,
+    isTopFeatured: true,
+    finishes: [
+      { id: 'slate-brass', name: 'Anodized Slate & Brushed Brass', swatchHex: '#474B50', priceDelta: 0 },
+      { id: 'obsidian-bronze', name: 'Obsidian Slate & Aged Bronze', swatchHex: '#232321', priceDelta: 2000 },
+    ],
+    deviceOptions: ['16GB RAM / 512GB NVMe SSD', '32GB RAM / 1TB NVMe SSD'],
+    craftSpecs: [
+      '14.0" 2.8K 120Hz color-calibrated OLED display (100% DCI-P3)',
+      'Dual Thunderbolt 4 / USB-C PD ports + MagSafe-style charging',
+      '1.24kg fanless whisper-quiet vapor chamber architecture',
+    ],
+  },
+  {
+    id: 'kanso-walnut-5g-mobile',
+    slug: 'kanso-walnut-5g-mobile',
+    name: 'Kanso Walnut Titanium 5G Mobile',
+    category: 'devices',
+    categoryLabel: 'Mobiles & Laptops',
+    tagline: '6.3" OLED flagship smartphone with titanium chassis & American walnut backplate.',
+    description:
+      'Unlocked dual-SIM 5G smartphone featuring a Grade-5 matte titanium frame, 120Hz LTPO OLED display, 50MP triple-lens camera array, and a hand-finished stabilized American walnut rear inlay.',
+    basePrice: 65000,
+    engravingFee: 1000,
+    giftWrapFee: 500,
+    leadTimeDays: 2,
+    availability: 'In Stock',
+    imageUrl: '/src/assets/images/product_walnut_mobile_phone_1796144929403.jpg',
+    flashOfferRate: DEVICE_FLASH_OFFER_DISCOUNT_RATE,
+    isTopFeatured: true,
+    finishes: [
+      { id: 'walnut-titanium', name: 'American Walnut & Slate Titanium', swatchHex: '#593B28', priceDelta: 0 },
+      { id: 'ebony-titanium', name: 'Ebonized Oak & Obsidian Titanium', swatchHex: '#2C2C2A', priceDelta: 1000 },
+    ],
+    deviceOptions: ['256GB / 12GB RAM (Unlocked 5G)', '512GB / 16GB RAM (Unlocked 5G)'],
+    craftSpecs: [
+      '6.3" 120Hz LTPO AMOLED display with ceramic glass',
+      '50MP OIS main camera + 48MP ultrawide + 3x telephoto',
+      '5000mAh silicon-carbon cell with 65W USB-C PD & Qi2 wireless',
+    ],
+  },
   {
     id: 'bamboo-charcoal-facewash',
     slug: 'bamboo-charcoal-facewash',
@@ -87,62 +144,6 @@ export const AUTHORITATIVE_CATALOG: Product[] = [
       'Cold-cured 6 weeks with unrefined shea & olive oil',
       'Zero synthetic fragrance or mineral oil',
       'Reusable brushed brass pocket balm tin',
-    ],
-  },
-  {
-    id: 'kanso-walnut-5g-mobile',
-    slug: 'kanso-walnut-5g-mobile',
-    name: 'Kanso Walnut Titanium 5G Mobile',
-    category: 'devices',
-    categoryLabel: 'Mobiles & Laptops',
-    tagline: '6.3" OLED flagship smartphone with titanium chassis & American walnut backplate.',
-    description:
-      'Unlocked dual-SIM 5G smartphone featuring a Grade-5 matte titanium frame, 120Hz LTPO OLED display, 50MP triple-lens camera array, and a hand-finished stabilized American walnut rear inlay.',
-    basePrice: 65000,
-    engravingFee: 1000,
-    giftWrapFee: 500,
-    leadTimeDays: 2,
-    availability: 'In Stock',
-    imageUrl: '/src/assets/images/product_walnut_mobile_phone_1796144929403.jpg',
-    flashOfferRate: FLASH_OFFER_DISCOUNT_RATE,
-    isTopFeatured: true,
-    finishes: [
-      { id: 'walnut-titanium', name: 'American Walnut & Slate Titanium', swatchHex: '#593B28', priceDelta: 0 },
-      { id: 'ebony-titanium', name: 'Ebonized Oak & Obsidian Titanium', swatchHex: '#2C2C2A', priceDelta: 1000 },
-    ],
-    deviceOptions: ['256GB / 12GB RAM (Unlocked 5G)', '512GB / 16GB RAM (Unlocked 5G)'],
-    craftSpecs: [
-      '6.3" 120Hz LTPO AMOLED display with ceramic glass',
-      '50MP OIS main camera + 48MP ultrawide + 3x telephoto',
-      '5000mAh silicon-carbon cell with 65W USB-C PD & Qi2 wireless',
-    ],
-  },
-  {
-    id: 'kanso-studio-laptop-14',
-    slug: 'kanso-studio-laptop-14',
-    name: 'Kanso Studio 14" Brass & Slate Laptop',
-    category: 'devices',
-    categoryLabel: 'Mobiles & Laptops',
-    tagline: 'CNC-milled slate aluminum & brushed brass hinge ultrabook with 14" 2.8K OLED.',
-    description:
-      'Precision-milled anodized slate chassis accented with a solid brushed brass hinge bar. Powered by a 12-core AI-ready processor, 16GB unified memory, backlit tactile keyboard, and 16-hour battery life.',
-    basePrice: 120000,
-    engravingFee: 1500,
-    giftWrapFee: 800,
-    leadTimeDays: 3,
-    availability: 'In Stock',
-    imageUrl: '/src/assets/images/product_studio_laptop_14_1796144928341.jpg',
-    flashOfferRate: FLASH_OFFER_DISCOUNT_RATE,
-    isTopFeatured: true,
-    finishes: [
-      { id: 'slate-brass', name: 'Anodized Slate & Brushed Brass', swatchHex: '#474B50', priceDelta: 0 },
-      { id: 'obsidian-bronze', name: 'Obsidian Slate & Aged Bronze', swatchHex: '#232321', priceDelta: 2000 },
-    ],
-    deviceOptions: ['16GB RAM / 512GB NVMe SSD', '32GB RAM / 1TB NVMe SSD'],
-    craftSpecs: [
-      '14.0" 2.8K 120Hz color-calibrated OLED display (100% DCI-P3)',
-      'Dual Thunderbolt 4 / USB-C PD ports + MagSafe-style charging',
-      '1.24kg fanless whisper-quiet vapor chamber architecture',
     ],
   },
   {

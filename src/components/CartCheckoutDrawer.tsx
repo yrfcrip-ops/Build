@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Check,
   Copy,
@@ -88,6 +88,26 @@ function isUpiAppMethod(method: OnlinePaymentMethod): boolean {
   );
 }
 
+function buildAppSpecificDeepLink(
+  method: OnlinePaymentMethod,
+  merchantUpiId: string,
+  intentId: string,
+  amount: number
+): string {
+  const params = new URLSearchParams({
+    pa: merchantUpiId,
+    pn: 'Kanso Atelier',
+    tr: intentId,
+    tn: 'Kanso Atelier Order',
+    am: amount.toFixed(2),
+    cu: 'INR',
+  });
+  if (method === 'phonepe') return `phonepe://pay?${params.toString()}`;
+  if (method === 'google_pay') return `tez://upi/pay?${params.toString()}`;
+  if (method === 'paytm') return `paytmmp://pay?${params.toString()}`;
+  return `upi://pay?${params.toString()}`;
+}
+
 function triggerDeepLinkNavigation(href: string): void {
   const anchor = document.createElement('a');
   anchor.href = href;
@@ -141,6 +161,7 @@ export function CartCheckoutDrawer({
   const [previewQrUrl, setPreviewQrUrl] = useState<string>('');
   const [pendingUpi, setPendingUpi] = useState<PendingUpiSession | null>(null);
   const [utrInput, setUtrInput] = useState('');
+  const autoConfirmTriggeredRef = useRef<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -155,6 +176,7 @@ export function CartCheckoutDrawer({
       setStep('bag');
       setPendingUpi(null);
       setUtrInput('');
+      autoConfirmTriggeredRef.current = null;
       setError(null);
     }
   }, [open, initialStep]);
@@ -243,6 +265,46 @@ export function CartCheckoutDrawer({
     };
   }, [open, step, total, merchantUpiId]);
 
+  // Automatic confirmation listener: polls server intent status + checks on tab return
+  useEffect(() => {
+    if (!open || !pendingUpi) return;
+    let cancelled = false;
+
+    const checkServerStatus = async () => {
+      try {
+        const res = await api.getPaymentIntentStatus(pendingUpi.intentId);
+        if (!cancelled && res.status === 'consumed' && res.order) {
+          onClearCart();
+          setPendingUpi(null);
+          setUtrInput('');
+          onOrderCreated(res.order);
+          onClose();
+        }
+      } catch {
+        // ignore transient poll error
+      }
+    };
+
+    const intervalId = window.setInterval(() => {
+      void checkServerStatus();
+    }, 2500);
+
+    const onReturnFromApp = () => {
+      if (document.visibilityState === 'visible') {
+        void checkServerStatus();
+      }
+    };
+    window.addEventListener('focus', checkServerStatus);
+    document.addEventListener('visibilitychange', onReturnFromApp);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', checkServerStatus);
+      document.removeEventListener('visibilitychange', onReturnFromApp);
+    };
+  }, [open, pendingUpi?.intentId]);
+
   if (!open) return null;
 
   function resolveShippingAddress(): ShippingAddress | null {
@@ -273,8 +335,9 @@ export function CartCheckoutDrawer({
     };
   }
 
-  async function handleConfirmPendingUpi() {
+  async function handleConfirmPendingUpi(overrideUtr?: string) {
     if (!pendingUpi) return;
+    const effectiveUtr = (overrideUtr ?? utrInput).trim();
     setError(null);
     setSubmitting(true);
     try {
@@ -283,7 +346,7 @@ export function CartCheckoutDrawer({
         upiId: upiMode === 'vpa' && upiId.trim() ? upiId.trim() : undefined,
         mobileNumber: upiMode === 'mobile' && upiMobile.trim() ? upiMobile.trim() : undefined,
         qrAuthorized: true,
-        utr: utrInput.trim() ? utrInput.trim() : undefined,
+        utr: effectiveUtr || undefined,
         saveUpi: upiMode === 'vpa' ? saveUpi : false,
       });
 
@@ -291,10 +354,70 @@ export function CartCheckoutDrawer({
       onClearCart();
       setPendingUpi(null);
       setUtrInput('');
+      autoConfirmTriggeredRef.current = null;
       onOrderCreated(confirmRes.order);
       onClose();
     } catch (err) {
+      autoConfirmTriggeredRef.current = null;
       setError(err instanceof Error ? err.message : 'Could not confirm UPI settlement.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function initiateAndOpenUpiApp(targetMethod: OnlinePaymentMethod) {
+    setError(null);
+    if (!user) {
+      setError('Please sign in or use Demo Customer Sign-In before opening your UPI app.');
+      return;
+    }
+    const address = resolveShippingAddress();
+    if (!address) {
+      setError('Please select a saved shipping address or complete all delivery fields first.');
+      return;
+    }
+
+    setPaymentMethod(targetMethod);
+    setSubmitting(true);
+    try {
+      const intentRes = await api.createPaymentIntent({
+        paymentMethod: targetMethod,
+        items: cart.map((c) => ({
+          productId: c.productId,
+          finishId: c.finishId,
+          deviceOption: c.deviceOption,
+          engraving: c.engraving,
+          giftWrap: c.giftWrap,
+          quantity: c.quantity,
+        })),
+        shippingAddress: address,
+        flashActive,
+      });
+
+      const universalLink =
+        intentRes.universalUpiLink ||
+        `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=Kanso%20Atelier&tr=${encodeURIComponent(intentRes.intentId)}&tn=Kanso%20Atelier%20Order&am=${intentRes.total.toFixed(2)}&cu=INR`;
+      const deepLink = intentRes.upiDeepLink || universalLink;
+
+      const qrDataUrl = await QRCode.toDataURL(universalLink, {
+        width: 240,
+        margin: 1,
+        color: { dark: '#141413', light: '#FFFFFF' },
+      }).catch(() => previewQrUrl);
+
+      setPendingUpi({
+        intentId: intentRes.intentId,
+        method: targetMethod,
+        total: intentRes.total,
+        upiDeepLink: deepLink,
+        universalUpiLink: universalLink,
+        qrDataUrl,
+      });
+
+      // Open the chosen real UPI payment app immediately
+      triggerDeepLinkNavigation(deepLink);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to open payment app.');
     } finally {
       setSubmitting(false);
     }
@@ -310,6 +433,11 @@ export function CartCheckoutDrawer({
     const address = resolveShippingAddress();
     if (!address) {
       setError('Please select a saved shipping address or complete all delivery fields.');
+      return;
+    }
+
+    if (isUpiAppMethod(paymentMethod)) {
+      await initiateAndOpenUpiApp(paymentMethod);
       return;
     }
 
@@ -334,32 +462,6 @@ export function CartCheckoutDrawer({
         return;
       }
 
-      if (isUpiAppMethod(paymentMethod)) {
-        const universalLink =
-          intentRes.universalUpiLink ||
-          `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=Kanso%20Atelier&tr=${encodeURIComponent(intentRes.intentId)}&tn=Kanso%20Atelier%20Order&am=${intentRes.total.toFixed(2)}&cu=INR`;
-        const deepLink = intentRes.upiDeepLink || universalLink;
-
-        const qrDataUrl = await QRCode.toDataURL(universalLink, {
-          width: 240,
-          margin: 1,
-          color: { dark: '#141413', light: '#FFFFFF' },
-        }).catch(() => previewQrUrl);
-
-        setPendingUpi({
-          intentId: intentRes.intentId,
-          method: paymentMethod,
-          total: intentRes.total,
-          upiDeepLink: deepLink,
-          universalUpiLink: universalLink,
-          qrDataUrl,
-        });
-
-        // Launch the real installed UPI app (PhonePe / Google Pay / Paytm / UPI)
-        triggerDeepLinkNavigation(deepLink);
-        return;
-      }
-
       const confirmRes = await api.confirmPaymentIntent({
         intentId: intentRes.intentId,
         cardNumber: paymentMethod === 'card' ? cardNumber : undefined,
@@ -377,6 +479,21 @@ export function CartCheckoutDrawer({
       setError(err instanceof Error ? err.message : 'Payment could not be completed.');
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  function handleUtrChange(raw: string) {
+    const cleaned = raw.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+    setUtrInput(cleaned);
+    // Automatically confirm as soon as a 12-digit NPCI UTR is entered
+    if (
+      pendingUpi &&
+      /^\d{12}$/.test(cleaned) &&
+      !submitting &&
+      autoConfirmTriggeredRef.current !== cleaned
+    ) {
+      autoConfirmTriggeredRef.current = cleaned;
+      void handleConfirmPendingUpi(cleaned);
     }
   }
 
@@ -405,7 +522,7 @@ export function CartCheckoutDrawer({
               {step === 'bag'
                 ? `Your Studio Bag (${cart.reduce((s, i) => s + i.quantity, 0)})`
                 : pendingUpi
-                  ? `Complete ${getUpiAppLabel(pendingUpi.method)} Payment`
+                  ? `Waiting for ${getUpiAppLabel(pendingUpi.method)} Settlement`
                   : 'Secure Online Checkout'}
             </h2>
             <p className="text-xs text-[#5C5953] mt-0.5">
@@ -428,7 +545,7 @@ export function CartCheckoutDrawer({
             <div className="h-full flex flex-col items-center justify-center text-center py-16">
               <p className="text-base font-medium text-[#141413]">Your bag is currently empty.</p>
               <p className="text-sm text-[#5C5953] mt-1 max-w-xs">
-                Choose any handmade AirBuds, GaN charger, or protective case to customize your build.
+                Choose any handmade item, facewash, LED light, or accessory to customize your build.
               </p>
               <button
                 type="button"
@@ -520,90 +637,122 @@ export function CartCheckoutDrawer({
           ) : pendingUpi ? (
             <div className="space-y-5">
               <div className="p-5 rounded-xl bg-white border border-[#E5E1D8] space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-[#1E4D3B] font-semibold">
-                      UPI Payment Request Active
-                    </p>
-                    <h3 className="text-lg font-semibold text-[#141413] mt-1">
-                      Pay {formatINR(pendingUpi.total)} to {merchantUpiId}
-                    </h3>
-                    <p className="text-xs text-[#5C5953] mt-1">
-                      We triggered {getUpiAppLabel(pendingUpi.method)} on your device. If you are on a desktop browser or the app did not open, scan this live UPI QR code with PhonePe, Google Pay, or Paytm.
-                    </p>
-                  </div>
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-[#1E4D3B] font-semibold">
+                    Auto-Confirmation Active · Ref {pendingUpi.intentId.slice(-8).toUpperCase()}
+                  </p>
+                  <h3 className="text-lg font-semibold text-[#141413] mt-1">
+                    Pay {formatINR(pendingUpi.total)} to {merchantUpiId}
+                  </h3>
+                  <p className="text-xs text-[#5C5953] mt-1">
+                    {getUpiAppLabel(pendingUpi.method)} was launched for direct payment. Once payment is received or you paste your 12-digit UTR number below, your order confirms automatically.
+                  </p>
                 </div>
 
+                {/* Auto-Confirm via 12-Digit UTR Number */}
+                <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E1D8] space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="utr-input" className="text-xs font-semibold text-[#141413]">
+                      Enter 12-Digit UTR / UPI Ref Number (Auto-Confirms)
+                    </label>
+                    <span className="text-[11px] font-mono tabular-nums text-[#5C5953]">
+                      {utrInput.length}/12
+                    </span>
+                  </div>
+                  <input
+                    id="utr-input"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={22}
+                    value={utrInput}
+                    onChange={(e) => handleUtrChange(e.target.value)}
+                    placeholder="Paste 12-digit UTR e.g. 432918472910"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5E1D8] bg-white text-sm font-mono uppercase tracking-wider focus:outline-none focus:border-[#1E4D3B]"
+                  />
+                  <p className="text-[11px] text-[#5C5953]">
+                    As soon as all 12 digits of your UTR are entered—or when our server receives settlement—your order moves immediately into live tracking.
+                  </p>
+                </div>
+
+                {/* QR + Switch / Open App Buttons */}
                 <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E1D8]">
                   {pendingUpi.qrDataUrl ? (
                     <img
                       src={pendingUpi.qrDataUrl}
                       alt={`UPI QR code to pay ${formatINR(pendingUpi.total)} to ${merchantUpiId}`}
-                      className="w-44 h-44 rounded-lg border border-[#E5E1D8] bg-white p-2 shrink-0"
+                      className="w-40 h-40 rounded-lg border border-[#E5E1D8] bg-white p-2 shrink-0"
                     />
                   ) : (
-                    <div className="w-44 h-44 rounded-lg border border-[#E5E1D8] bg-white flex items-center justify-center text-xs text-[#5C5953] shrink-0">
+                    <div className="w-40 h-40 rounded-lg border border-[#E5E1D8] bg-white flex items-center justify-center text-xs text-[#5C5953] shrink-0">
                       Generating QR...
                     </div>
                   )}
 
-                  <div className="space-y-3 text-xs w-full">
-                    <div>
-                      <span className="text-[#5C5953] block">Merchant UPI ID</span>
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="font-mono font-semibold text-sm text-[#141413]">
-                          {merchantUpiId}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            void navigator.clipboard?.writeText(merchantUpiId);
-                            setCopiedUpi(true);
-                            window.setTimeout(() => setCopiedUpi(false), 2000);
-                          }}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#E5E1D8] bg-white text-[11px] font-mono text-[#1E4D3B] hover:bg-[#F3F1EC] cursor-pointer"
-                        >
-                          {copiedUpi ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                          <span>{copiedUpi ? 'Copied' : 'Copy'}</span>
-                        </button>
-                      </div>
+                  <div className="space-y-2.5 text-xs w-full">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-semibold text-[#141413]">
+                        {merchantUpiId}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void navigator.clipboard?.writeText(merchantUpiId);
+                          setCopiedUpi(true);
+                          window.setTimeout(() => setCopiedUpi(false), 2000);
+                        }}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#E5E1D8] bg-white text-[11px] font-mono text-[#1E4D3B] hover:bg-[#F3F1EC] cursor-pointer"
+                      >
+                        {copiedUpi ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        <span>{copiedUpi ? 'Copied' : 'Copy'}</span>
+                      </button>
                     </div>
 
-                    <div className="flex flex-col gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                       <a
-                        href={pendingUpi.upiDeepLink}
-                        className="w-full px-4 py-2.5 rounded-lg bg-[#1E4D3B] text-[#FAF9F6] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#173D2E] transition-colors"
+                        href={buildAppSpecificDeepLink(
+                          'phonepe',
+                          merchantUpiId,
+                          pendingUpi.intentId,
+                          pendingUpi.total
+                        )}
+                        className="px-3 py-2 rounded-lg bg-[#1E4D3B] text-[#FAF9F6] font-medium inline-flex items-center justify-center gap-1.5 hover:bg-[#173D2E]"
                       >
-                        <span>Open {getUpiAppLabel(pendingUpi.method)} App</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>PhonePe</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                      <a
+                        href={buildAppSpecificDeepLink(
+                          'google_pay',
+                          merchantUpiId,
+                          pendingUpi.intentId,
+                          pendingUpi.total
+                        )}
+                        className="px-3 py-2 rounded-lg bg-[#1E4D3B] text-[#FAF9F6] font-medium inline-flex items-center justify-center gap-1.5 hover:bg-[#173D2E]"
+                      >
+                        <span>Google Pay</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                      <a
+                        href={buildAppSpecificDeepLink(
+                          'paytm',
+                          merchantUpiId,
+                          pendingUpi.intentId,
+                          pendingUpi.total
+                        )}
+                        className="px-3 py-2 rounded-lg border border-[#E5E1D8] bg-white text-[#141413] font-medium inline-flex items-center justify-center gap-1.5 hover:bg-[#F3F1EC]"
+                      >
+                        <span>Paytm</span>
+                        <ExternalLink className="w-3 h-3" />
                       </a>
                       <a
                         href={pendingUpi.universalUpiLink}
-                        className="w-full px-4 py-2 rounded-lg border border-[#E5E1D8] bg-white text-[#141413] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#F3F1EC] transition-colors"
+                        className="px-3 py-2 rounded-lg border border-[#E5E1D8] bg-white text-[#141413] font-medium inline-flex items-center justify-center gap-1.5 hover:bg-[#F3F1EC]"
                       >
-                        <span>Open Any Installed UPI App</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Other UPI</span>
+                        <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>
                   </div>
-                </div>
-
-                <div className="space-y-2 pt-1">
-                  <label htmlFor="utr-input" className="block text-xs font-medium text-[#141413]">
-                    UPI Reference / 12-Digit UTR Number (Optional)
-                  </label>
-                  <input
-                    id="utr-input"
-                    type="text"
-                    maxLength={24}
-                    value={utrInput}
-                    onChange={(e) => setUtrInput(e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase())}
-                    placeholder="e.g. 432918472910"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5E1D8] bg-white text-sm font-mono uppercase focus:outline-none focus:border-[#1E4D3B]"
-                  />
-                  <p className="text-[11px] text-[#5C5953]">
-                    After completing the transfer in {getUpiAppLabel(pendingUpi.method)}, tap confirm below to lock your workshop commission and open live tracking.
-                  </p>
                 </div>
               </div>
 
@@ -762,20 +911,20 @@ export function CartCheckoutDrawer({
                 <div className="p-3 rounded-lg bg-[#F3F1EC] border border-[#E5E1D8] text-xs text-[#5C5953] flex items-start gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#1E4D3B] shrink-0 mt-0.5" />
                   <span>
-                    Choosing PhonePe, Google Pay, Paytm, or Direct UPI opens your installed UPI app directly with merchant UPI ID <span className="font-mono font-semibold text-[#141413]">{merchantUpiId}</span> and the exact rupee amount. Cash on Delivery is permanently disabled.
+                    Select any UPI app below or tap its launch button to open it directly for <span className="font-mono font-semibold text-[#141413]">{merchantUpiId}</span>. Once payment settles or your 12-digit UTR is entered, the order confirms automatically.
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { id: 'phonepe' as const, label: 'PhonePe (Open App)', icon: Smartphone },
-                    { id: 'google_pay' as const, label: 'Google Pay (Open App)', icon: Smartphone },
-                    { id: 'paytm' as const, label: 'Paytm (Open App)', icon: Smartphone },
-                    { id: 'upi' as const, label: 'Any UPI App / QR', icon: QrCode },
-                    { id: 'card' as const, label: 'Credit / Debit Card', icon: CreditCard },
-                    { id: 'apple_pay' as const, label: 'Apple Pay', icon: Wallet },
+                    { id: 'phonepe' as const, label: 'PhonePe', icon: Smartphone, isUpi: true },
+                    { id: 'google_pay' as const, label: 'Google Pay', icon: Smartphone, isUpi: true },
+                    { id: 'paytm' as const, label: 'Paytm', icon: Smartphone, isUpi: true },
+                    { id: 'upi' as const, label: 'Any UPI App / QR', icon: QrCode, isUpi: true },
+                    { id: 'card' as const, label: 'Credit / Debit Card', icon: CreditCard, isUpi: false },
+                    { id: 'apple_pay' as const, label: 'Apple Pay', icon: Wallet, isUpi: false },
                     ...(paymentConfig?.stripeEnabled
-                      ? [{ id: 'stripe_checkout' as const, label: 'Stripe Checkout', icon: Lock }]
+                      ? [{ id: 'stripe_checkout' as const, label: 'Stripe Checkout', icon: Lock, isUpi: false }]
                       : []),
                   ].map((opt) => {
                     const Icon = opt.icon;
@@ -784,15 +933,25 @@ export function CartCheckoutDrawer({
                       <button
                         key={opt.id}
                         type="button"
-                        onClick={() => setPaymentMethod(opt.id)}
-                        className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                        onClick={() => {
+                          setPaymentMethod(opt.id);
+                          if (opt.isUpi && user && resolveShippingAddress()) {
+                            void initiateAndOpenUpiApp(opt.id);
+                          }
+                        }}
+                        className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
                           active
                             ? 'border-[#1E4D3B] bg-[#1E4D3B]/8 text-[#141413]'
                             : 'border-[#E5E1D8] bg-white text-[#5C5953] hover:border-[#141413]/30'
                         }`}
                       >
-                        <Icon className="w-4 h-4 text-[#1E4D3B] shrink-0" />
-                        <span className="truncate">{opt.label}</span>
+                        <span className="flex items-center gap-2 min-w-0">
+                          <Icon className="w-4 h-4 text-[#1E4D3B] shrink-0" />
+                          <span className="truncate">{opt.label}</span>
+                        </span>
+                        {opt.isUpi && (
+                          <ExternalLink className="w-3 h-3 text-[#1E4D3B] shrink-0" />
+                        )}
                       </button>
                     );
                   })}
@@ -989,7 +1148,7 @@ export function CartCheckoutDrawer({
                             QR Preview
                           </div>
                         )}
-                        <div className="space-y-1.5 text-xs">
+                        <div className="space-y-2 text-xs">
                           <p className="font-semibold text-[#141413]">
                             Direct transfer to {merchantUpiId}
                           </p>
@@ -998,15 +1157,24 @@ export function CartCheckoutDrawer({
                             <span className="font-mono font-semibold text-[#1E4D3B]">
                               {formatINR(total)}
                             </span>{' '}
-                            in INR via {getUpiAppLabel(paymentMethod)}.
+                            in INR.
                           </p>
-                          <a
-                            href={directQrPreviewHref}
-                            className="inline-flex items-center gap-1 text-[#1E4D3B] font-medium hover:underline"
-                          >
-                            <span>Open {getUpiAppLabel(paymentMethod)} directly</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
+                          <div className="flex flex-wrap gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => void initiateAndOpenUpiApp(paymentMethod)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[#1E4D3B] text-[#FAF9F6] font-medium hover:bg-[#173D2E] cursor-pointer"
+                            >
+                              <span>Open {getUpiAppLabel(paymentMethod)} Now</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </button>
+                            <a
+                              href={directQrPreviewHref}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#E5E1D8] bg-white text-[#141413] font-medium hover:bg-[#F3F1EC]"
+                            >
+                              <span>Quick URI</span>
+                            </a>
+                          </div>
                         </div>
                       </div>
                     )}
@@ -1084,6 +1252,8 @@ export function CartCheckoutDrawer({
                   type="button"
                   onClick={() => {
                     setPendingUpi(null);
+                    setUtrInput('');
+                    autoConfirmTriggeredRef.current = null;
                     setError(null);
                   }}
                   className="px-4 py-3 rounded-lg border border-[#E5E1D8] text-xs font-medium text-[#141413] hover:bg-[#F3F1EC] cursor-pointer"
@@ -1093,12 +1263,14 @@ export function CartCheckoutDrawer({
                 <button
                   type="button"
                   disabled={submitting}
-                  onClick={handleConfirmPendingUpi}
+                  onClick={() => void handleConfirmPendingUpi()}
                   className="flex-1 py-3 rounded-lg bg-[#1E4D3B] text-[#FAF9F6] text-sm font-medium hover:bg-[#173D2E] transition-colors disabled:opacity-60 cursor-pointer"
                 >
                   {submitting
-                    ? 'Verifying UPI Settlement...'
-                    : 'I Completed Payment — Confirm Order'}
+                    ? 'Verifying & Confirming Order...'
+                    : utrInput.length >= 10
+                      ? 'Confirm Order with UTR'
+                      : 'I Completed Payment — Confirm Order'}
                 </button>
               </div>
             ) : (

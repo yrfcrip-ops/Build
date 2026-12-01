@@ -179,4 +179,9 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ sessionId }),
     }),
+
+  getPaymentIntentStatus: (intentId: string) =>
+    apiRequest<{ intentId: string; status: 'pending' | 'consumed'; order: Order | null }>(
+      `/api/payments/intent/${encodeURIComponent(intentId)}/status`
+    ),
 };

@@ -88,6 +88,99 @@
   ],
   "orders": [
     {
+      "id": "ord_83ed0dfcfd",
+      "orderNumber": "KNS-2026-8429",
+      "userId": "usr_demo_maya_01",
+      "customerName": "Maya Lin",
+      "customerEmail": "maya.lin@atelierkanso.example",
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "items": [
+        {
+          "productId": "bamboo-charcoal-facewash",
+          "productName": "Bamboo Charcoal Botanical Facewash",
+          "categoryLabel": "Facewash & Care",
+          "imageUrl": "/src/assets/images/product_charcoal_facewash_1796144859981.jpg",
+          "finishName": "Activated Charcoal & Vetiver",
+          "finishHex": "#2C2C2A",
+          "deviceOption": "100ml Amber Glass Pump",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 1,
+          "lineTotal": 1
+        }
+      ],
+      "subtotal": 1,
+      "shippingFee": 0,
+      "tax": 0,
+      "total": 1,
+      "paymentMethod": "google_pay",
+      "paymentBrandLabel": "Google Pay App Direct → 9917855436@axl",
+      "paymentStatus": "paid",
+      "codAllowed": false,
+      "transactionId": "UTR-349297004363",
+      "stage": "payment_verified",
+      "artisanName": "Kenji Takahashi",
+      "carrierName": "Atelier Express Air",
+      "trackingCode": "KEA-67932431-IN",
+      "estimatedDelivery": "2026-12-05T17:22:10.175Z",
+      "timeline": [
+        {
+          "stage": "payment_verified",
+          "title": "Online Payment Verified",
+          "detail": "Digital payment settled and workshop slot reserved. Cash on Delivery disabled.",
+          "timestamp": "2026-12-01T17:22:10.175Z",
+          "location": "Kanso Payment Gateway",
+          "completed": true
+        },
+        {
+          "stage": "artisan_crafting",
+          "title": "Artisan Crafting & Customizing",
+          "detail": "Custom finish, hand-stitching, and brass monogram stamp underway at bench.",
+          "timestamp": "",
+          "location": "Kyoto & Portland Craft Bench",
+          "completed": false
+        },
+        {
+          "stage": "quality_inspection",
+          "title": "Quality & Hardware Inspection",
+          "detail": "Acoustic, PD wattage, magnetic pull, and stitch tension tolerance verified.",
+          "timestamp": "",
+          "location": "Atelier QA Lab",
+          "completed": false
+        },
+        {
+          "stage": "shipped",
+          "title": "Shipped via Insured Express",
+          "detail": "Hand-packed in recycled linen wrap and handed to express air courier.",
+          "timestamp": "",
+          "location": "Regional Transit Hub",
+          "completed": false
+        },
+        {
+          "stage": "delivered",
+          "title": "Delivered & Signed",
+          "detail": "Package delivered to recipient shipping address with digital proof.",
+          "timestamp": "",
+          "location": "Destination Address",
+          "completed": false
+        }
+      ],
+      "createdAt": "2026-12-01T17:22:10.175Z",
+      "updatedAt": "2026-12-01T17:22:10.175Z"
+    },
+    {
       "id": "ord_47450652d1",
       "orderNumber": "KNS-2026-9644",
       "userId": "usr_demo_maya_01",
@@ -1206,6 +1299,202 @@
       "paymentMethod": "paytm",
       "status": "pending",
       "createdAt": "2026-12-01T17:10:13.410Z"
+    },
+    {
+      "id": "pi_8295e16c3fd022387764",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 100,
+      "subtotal": 1,
+      "shippingFee": 0,
+      "tax": 0,
+      "items": [
+        {
+          "productId": "bamboo-charcoal-facewash",
+          "productName": "Bamboo Charcoal Botanical Facewash",
+          "categoryLabel": "Facewash & Care",
+          "imageUrl": "/src/assets/images/product_charcoal_facewash_1796144859981.jpg",
+          "finishName": "Activated Charcoal & Vetiver",
+          "finishHex": "#2C2C2A",
+          "deviceOption": "100ml Amber Glass Pump",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 1,
+          "lineTotal": 1
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "google_pay",
+      "status": "consumed",
+      "createdAt": "2026-12-01T17:22:10.161Z",
+      "orderId": "ord_83ed0dfcfd"
+    },
+    {
+      "id": "pi_31908c2e8cc691bc24ec",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 100,
+      "subtotal": 1,
+      "shippingFee": 0,
+      "tax": 0,
+      "items": [
+        {
+          "productId": "bamboo-charcoal-facewash",
+          "productName": "Bamboo Charcoal Botanical Facewash",
+          "categoryLabel": "Facewash & Care",
+          "imageUrl": "/src/assets/images/product_charcoal_facewash_1796144859981.jpg",
+          "finishName": "Activated Charcoal & Vetiver",
+          "finishHex": "#2C2C2A",
+          "deviceOption": "100ml Amber Glass Pump",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 1,
+          "lineTotal": 1
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "phonepe",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:22:10.183Z"
+    },
+    {
+      "id": "pi_37b77c041b22fc7fb1d7",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 129600,
+      "subtotal": 1200,
+      "shippingFee": 0,
+      "tax": 96,
+      "items": [
+        {
+          "productId": "kanso-studio-laptop-14",
+          "productName": "Kanso Studio 14\" Brass & Slate Laptop",
+          "categoryLabel": "Mobiles & Laptops",
+          "imageUrl": "/src/assets/images/product_studio_laptop_14_1796144928341.jpg",
+          "finishName": "Anodized Slate & Brushed Brass",
+          "finishHex": "#474B50",
+          "deviceOption": "16GB RAM / 512GB NVMe SSD",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 1200,
+          "lineTotal": 1200
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "phonepe",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:29:05.084Z"
+    },
+    {
+      "id": "pi_2ec8c1a18b2619e41428",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 70200,
+      "subtotal": 650,
+      "shippingFee": 0,
+      "tax": 52,
+      "items": [
+        {
+          "productId": "kanso-walnut-5g-mobile",
+          "productName": "Kanso Walnut Titanium 5G Mobile",
+          "categoryLabel": "Mobiles & Laptops",
+          "imageUrl": "/src/assets/images/product_walnut_mobile_phone_1796144929403.jpg",
+          "finishName": "American Walnut & Slate Titanium",
+          "finishHex": "#593B28",
+          "deviceOption": "256GB / 12GB RAM (Unlocked 5G)",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 650,
+          "lineTotal": 650
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "google_pay",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:29:05.089Z"
+    },
+    {
+      "id": "pi_fcf888013c0a5e93ec96",
+      "userId": "usr_demo_maya_01",
+      "amountCents": 100,
+      "subtotal": 1,
+      "shippingFee": 0,
+      "tax": 0,
+      "items": [
+        {
+          "productId": "bamboo-charcoal-facewash",
+          "productName": "Bamboo Charcoal Botanical Facewash",
+          "categoryLabel": "Facewash & Care",
+          "imageUrl": "/src/assets/images/product_charcoal_facewash_1796144859981.jpg",
+          "finishName": "Activated Charcoal & Vetiver",
+          "finishHex": "#2C2C2A",
+          "deviceOption": "100ml Amber Glass Pump",
+          "engraving": "",
+          "giftWrap": false,
+          "quantity": 1,
+          "unitPrice": 1,
+          "lineTotal": 1
+        }
+      ],
+      "shippingAddress": {
+        "id": "addr_demo_01",
+        "label": "Studio Loft",
+        "fullName": "Maya Lin",
+        "phone": "+1 (415) 555-0194",
+        "street": "418 Valencia St, Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "postalCode": "94103",
+        "country": "United States",
+        "isDefault": true
+      },
+      "paymentMethod": "paytm",
+      "status": "pending",
+      "createdAt": "2026-12-01T17:29:05.095Z"
     }
   ]
 }
